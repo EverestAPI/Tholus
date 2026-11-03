@@ -6,7 +6,7 @@ namespace Tholus.Cli.Config;
 public class TholusConfig
 {
     public static readonly string ConfigFilePath;
-    public static TholusConfig Instance { get; private set; } = null!;
+    public static TholusConfig Instance { get; private set; } = new(uninitialized: true);
 
     static TholusConfig()
     {
@@ -20,6 +20,21 @@ public class TholusConfig
 
         ConfigFilePath = Path.Join(logFileFolder, "config.json");
     }
+
+    public TholusConfig()
+    {
+    }
+
+    private TholusConfig(bool uninitialized = false)
+    {
+        Uninitialized = uninitialized;
+    }
+
+    /// <summary>
+    ///   Whether the <see cref="TholusConfig"/> instance has been initialized successfully.
+    ///   If <c>false</c>, the config contains default values.
+    /// </summary>
+    public readonly bool Uninitialized;
 
     public LogLevel LogLevel { get; set; } = LogLevel.Info;
 
@@ -51,7 +66,7 @@ public class TholusConfig
 
     internal static async Task WriteConfig()
     {
-        if (Instance is null)
+        if (Instance.Uninitialized)
             throw new InvalidOperationException("Attempted to write an uninitialized config!");
 
         await using FileStream writeStream = File.OpenWrite(ConfigFilePath);
