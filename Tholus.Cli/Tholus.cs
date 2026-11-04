@@ -1,5 +1,6 @@
 using ConsoleAppFramework;
 using Spectre.Console;
+using Tholus.Api;
 using Tholus.Cli.Config;
 using Tholus.Cli.Logging;
 
@@ -17,7 +18,7 @@ internal static class Tholus
         try
         {
             await Initialize();
-            await ConsoleApp.RunAsync(args, HelloWorld);
+            await ConsoleApp.RunAsync(args, GetCelesteVersion);
         }
         finally
         {
@@ -25,13 +26,23 @@ internal static class Tholus
         }
     }
 
-    private static async Task HelloWorld()
+    private static async Task GetCelesteVersion([Argument] string celestePath)
     {
-        AnsiConsole.MarkupLine(":waving_hand: [yellow]Hello, world![/]");
-        int runCount = ++TholusConfig.Instance.RunCount;
-        Logger.Info($"Incrementing run count to {runCount}.");
-        AnsiConsole.MarkupLineInterpolated($"Tholus has been run [cyan]{runCount}[/] times.");
-        await TholusConfig.WriteConfig();
+        Logger.Info($"Retrieving the Celeste version in \"{celestePath}\"...");
+
+        try
+        {
+            CelesteInstance instance = new(celestePath);
+            CelesteVersion version = instance.GetVersion();
+            AnsiConsole.MarkupLineInterpolated($"[green]Determined Celeste version:[/] {version}");
+            Logger.Info($"Determined Celeste version: {version}.");
+        }
+        catch (Exception e)
+        {
+            AnsiConsole.MarkupLineInterpolated($"[red]An error occurred while retrieving the Celeste version.[/]");
+            AnsiConsole.WriteException(e);
+            Logger.Error($"An error occurred while retrieving the Celeste version: {e}");
+        }
     }
 
     // this is a static class lmao

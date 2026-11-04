@@ -38,8 +38,6 @@ public class TholusConfig
 
     public LogLevel LogLevel { get; set; } = LogLevel.Info;
 
-    public int RunCount { get; set; }
-
     internal static async Task ReadConfig()
     {
         if (!File.Exists(ConfigFilePath))
