@@ -1,3 +1,4 @@
+using System.Globalization;
 using ConsoleAppFramework;
 using Spectre.Console;
 using Tholus.Api;
@@ -15,6 +16,7 @@ internal static class Tholus
 
     internal static async Task Main(string[] args)
     {
+        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
         try
         {
             await Initialize();
