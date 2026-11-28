@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 
 namespace Tholus.Api;
@@ -59,11 +60,10 @@ public record CelesteVersion
     public override string ToString()
     {
         StringBuilder versionBuilder = new();
-        versionBuilder.Append($"Celeste {VanillaVersion}-{Framework.ToString().ToLower()}");
-        if (!IsModded)
-            return versionBuilder.ToString();
+        versionBuilder.Append($"Celeste {VanillaVersion}-{Framework.ToString().ToLower(CultureInfo.InvariantCulture)}");
+        if (IsModded)
+            versionBuilder.Append($" with Everest {EverestVersionString}");
 
-        versionBuilder.Append($" with Everest {EverestVersionString}");
         return versionBuilder.ToString();
     }
 }
