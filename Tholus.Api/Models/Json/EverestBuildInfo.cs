@@ -5,6 +5,12 @@ using Tholus.Api.Extensions;
 
 namespace Tholus.Api.Models.Json;
 
+/// <summary>
+///   Source generated JSON serializer context for <see cref="EverestBuildInfo"/>.
+/// </summary>
+/// <seealso href="https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/source-generation#jsonserializer-methods-that-use-source-generation">
+///   System.Text.Json source generation docs
+/// </seealso>
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Strict, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(EverestBuildInfo))]
 [JsonSerializable(typeof(EverestBuildInfo[]))]
